@@ -1,0 +1,11 @@
+{% extends 'base2.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Profile</h3>
+    <p>Name: {{ request.user.username }}</p>
+    <p>Email: {{ request.user.email }}</p>
+    <p>Role: {{ profile.role }}</p>
+</div>
+
+{% endblock %}

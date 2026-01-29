@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+<title>Welcome to Starbucks</title>
+{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/subbase.css' %}">
+
+{% endblock css %}
+
+{% block content %}
+{% include "subbase.html" %}
+{%endblock content %}

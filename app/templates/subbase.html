@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    
+  <!-- Banner -->
+  
+
+
+  <section class="coffee-banner">
+    <p>It's a great day for coffee</p>
+    <button><a href="{% url 'menu' %}"></a>
+Start an order</button>
+  </section>
+
+
+
+
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="{% static 'image/coffee_cup.webp' %}" alt="Iced Coffee">
+    <div class="text-box">
+      <h1>Protein just dropped</h1>
+      <p>Your drink is getting a major upgrade. Level up with protein cold foam or protein-boosted milk, or choose a new favorite from our menu.</p>
+      <button>Learn more</button>
+    </div>
+  </section>
+
+
+  
+  <!-- First Section -->
+  <section class="section">
+    <div class="text-box">
+      <h2>Fall. Starts. Now.</h2>
+      <p>Our fall flavors are officially here. Time for all things pumpkin and pecan, including the new Pecan Oatmilk Cortado.</p>
+      <button>View the menu</button>
+    </div>
+    <div class="image-box">
+      <img src="{% static 'image/coffee drinks.jpg' %}" alt="Coffee Drinks">
+    </div>
+  </section>
+
+  <!-- Second Section -->
+  <section class="section reverse">
+    <div class="image-box">
+      <img src="{% static 'image/coffee2.webp' %}" alt="Pumpkin Latte">
+    </div>
+    <div class="text-box">
+      <h2>Free drink, warm welcome</h2>
+      <p>Let us make your day with a <b>free handcrafted drink</b>. Just join and make a qualifying purchase during your first week.</p>
+      <button>Join now</button>
+    </div>
+  </section>
+
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Guatemala Casi Cielo<sup>®</sup> coffee returns</h1>
+      <p>
+        With floral aromatics and notes of Meyer lemon and cocoa nibs, the returning
+        seasonal favorite is back. Enjoy hot or iced for a limited time.
+      </p>
+      <button class="order-btn">Add to order</button>
+    </div>
+    <div class="hero-image">
+      <img src="{% static 'image/coffee 3.jpg' %}" alt="Guatemala Casi Cielo Coffee" />
+    </div>
+  </section>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-image">
+      <img src="{% static 'image/coffee 4.webp' %}" alt="Coffee cup" />
+    </div>
+    <div class="hero-text">
+      <h1>Free refills while you stay</h1>
+      <p>
+        When you stay to enjoy your handcrafted beverage, refills of hot or iced brewed coffee 
+        or tea are on us.*** Including the returning seasonal favorite, 
+        <strong>Guatemala Casi Cielo<sup>®</sup></strong>, with notes of bright Meyer lemon and cocoa nibs.
+      </p>
+      <button class="order-btn">Order now</button>
+    </div>
+  </section>
+
+  <!-- Info Notes -->
+  <section class="notes">
+    <p>*Protein info: Assumes grande size. Grams of protein are approximate. Customizations: Additional charge may apply for customization.</p>
+    <p>**Valid for new Starbucks Rewards members for 7 days from sign-up. Coupon will be available in the offers tab of your Starbucks app following sign-up and may take up to 48 hours to arrive.</p>
+    <p>***Free refills of hot and iced brewed coffee and tea during same store visit. Excludes Cold Brew, Nitro Cold Brew, Iced Tea Lemonades, and flavored iced teas.</p>
+  </section>
+
+    
+</body>
+</html>

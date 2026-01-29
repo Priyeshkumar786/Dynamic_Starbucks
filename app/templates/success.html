@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Successful</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #f7fff8;
+      color: #1b4332;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #1b4332;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h2 {
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #c8facc;
+    }
+
+    /* Main content */
+    .container {
+      max-width: 700px;
+      margin: 100px auto;
+      text-align: center;
+      background: #ffffff;
+      padding: 50px 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .container h1 {
+      font-size: 2.5rem;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .container p {
+      font-size: 1.1rem;
+      color: #4f4f4f;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #2e7d32;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1b5e20;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+      margin-top: 80px;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h2>☕ Starbucks Portal</h2>
+    <nav>
+      <a href="{% url 'landingpage' %}">Home</a>
+      <a href="{% url 'menu' %}">Menu</a>
+      <a href="{% url 'rewards' %}">Rewards</a>
+      <a href="{% url 'signin' %}">Sign In</a>
+    </nav>
+  </header>
+
+  <!-- Success Message -->
+  <div class="container">
+    <h1>🎉 Registration Successful!</h1>
+    <p>Welcome to the Starbucks community! Your registration details have been saved successfully.</p>
+    <a href="{% url 'dashboard' %}" class="btn">Go to Dashboard</a>
+  </div>
+
+  <footer>
+    &copy; 2025 Starbucks India — Crafted with ❤️ for coffee lovers.
+  </footer>
+
+</body>
+</html>

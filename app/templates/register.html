@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starbucks Registration</title>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#0f3d2e;
+  --bg2:#1b5e20;
+  --card:rgba(0,0,0,.6);
+  --btn:#00704A;
+}
+body.light{
+  --bg1:#e8f5e9;
+  --bg2:#a5d6a7;
+  --card:rgba(255,255,255,.85);
+  --btn:#2e7d32;
+  color:#000;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),#3e2723);
+  background-size:300% 300%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* Toggle */
+.theme-toggle{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:22px;
+  cursor:pointer;
+  z-index:3;
+}
+
+/* Card */
+.card{
+  width:440px;
+  background:var(--card);
+  backdrop-filter:blur(15px);
+  padding:35px;
+  border-radius:24px;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+  z-index:2;
+}
+
+.logo{
+  text-align:center;
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+label{font-size:14px}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:6px 0 16px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+}
+
+/* Buttons */
+.actions{
+  display:flex;
+  justify-content:space-between;
+}
+button{
+  width:48%;
+  padding:12px;
+  border-radius:30px;
+  border:none;
+  background:var(--btn);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  overflow:hidden;
+}
+button:hover{transform:scale(1.05)}
+.reset{background:#5d4037}
+
+/* Steam */
+.steam{
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:rgba(255,255,255,.15);
+  border-radius:50%;
+  filter:blur(25px);
+}
+
+/* Floating icons */
+.bean{
+  position:absolute;
+  font-size:22px;
+  opacity:.6;
+}
+
+.error{
+  color:#ffb3b3;
+  text-align:center;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="theme-toggle">🌙</div>
+
+<!-- Steam -->
+<div class="steam"></div>
+<div class="steam"></div>
+
+<!-- Floating icons -->
+<div class="bean">☕</div>
+<div class="bean">🍵</div>
+<div class="bean">🌿</div>
+
+<div class="card">
+  <div class="logo">☕</div>
+  <h2>Starbucks Registration</h2>
+
+  <form action="{% url 'register' %}" method="POST" enctype="multipart/form-data" id="regForm">
+    {% csrf_token %}
+
+    <label>Full Name</label>
+    <input type="text" name="name" value="{{data.name}}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{data.email}}" required>
+
+    <label>Contact</label>
+    <input type="tel" name="contact" value="{{data.contact}}" required>
+
+    <label>Age</label>
+    <input type="number" name="age" value="{{data.age}}" required>
+
+    <label>Profile Picture</label>
+    <input type="file" name="photo" accept="image/*">
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    {% if pmsg %}
+      <p class="error">{{ pmsg }}</p>
+    {% endif %}
+
+    <label>Confirm Password</label>
+    <input type="password" name="cpassword" required>
+
+    <div class="actions">
+      <button type="submit">Register</button>
+      <button type="reset" class="reset">Reset</button>
+    </div>
+  </form>
+</div>
+
+<!-- Coffee sound -->
+<audio id="coffeeSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-coffee-pour-1714.mp3">
+</audio>
+
+<script>
+/* 🌊 Background flow */
+gsap.to("body",{backgroundPosition:"200% 200%",duration:20,repeat:-1,ease:"none"});
+
+/* ☕ Logo animation */
+gsap.from(".logo",{scale:0,rotation:180,duration:1,ease:"back.out(1.7)"});
+
+/* 💳 Card entrance */
+gsap.from(".card",{y:90,opacity:0,scale:.8,duration:1.2,ease:"power4.out"});
+
+/* ✨ Stagger fields */
+gsap.from("label,input,button",{y:25,opacity:0,stagger:.07,delay:.4});
+
+/* ☁️ Steam */
+gsap.utils.toArray(".steam").forEach((s,i)=>{
+  gsap.fromTo(s,{y:40,opacity:0},{
+    y:-220,opacity:.8,duration:6+i,repeat:-1,delay:i*2
+  });
+});
+
+/* 🍃 Floating beans */
+gsap.utils.toArray(".bean").forEach((b,i)=>{
+  gsap.fromTo(b,{
+    x:Math.random()*innerWidth,
+    y:innerHeight+50
+  },{
+    y:-120,
+    rotation:360,
+    duration:14+i*3,
+    repeat:-1,
+    ease:"linear"
+  });
+});
+
+/* ✨ Input focus glow */
+document.querySelectorAll("input").forEach(inp=>{
+  inp.onfocus=()=>gsap.to(inp,{boxShadow:"0 0 12px #00c853"});
+  inp.onblur=()=>gsap.to(inp,{boxShadow:"none"});
+});
+
+/* 🔊 Sound + exit animation */
+document.getElementById("regForm").addEventListener("submit",()=>{
+  document.getElementById("coffeeSound").play();
+  gsap.to(".card",{scale:.9,opacity:0,duration:.6});
+});
+
+/* 🌗 Theme toggle */
+document.querySelector(".theme-toggle").onclick=()=>{
+  document.body.classList.toggle("light");
+};
+</script>
+
+</body>
+</html>

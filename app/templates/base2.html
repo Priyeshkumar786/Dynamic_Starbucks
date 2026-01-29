@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body { margin:0; font-family:Poppins; background:#f6faf7 }
+        .sidebar {
+            width:230px; height:100vh; background:#1e3932;
+            position:fixed; color:white; padding:20px;
+        }
+        .sidebar a {
+            display:block; color:white; text-decoration:none;
+            padding:12px; border-radius:6px; margin-bottom:8px;
+        }
+        .sidebar a:hover { background:#2d6a4f }
+        .content {
+            margin-left:250px; padding:30px;
+        }
+        .card {
+            background:white; padding:20px; border-radius:10px;
+            box-shadow:0 6px 20px rgba(0,0,0,.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>☕ Starbucks</h2>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'profile' %}">Profile</a>
+    <a href="{% url 'products' %}">Products</a>
+    <a href="{% url 'cart' %}">Cart</a>
+    <a href="{% url 'logout' %}">Logout</a>
+    <button onclick="location.href='{% url 'register' %}'">Back to Register</button>
+</div>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

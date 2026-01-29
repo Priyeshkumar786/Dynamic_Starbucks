@@ -1,0 +1,8 @@
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input name="name" placeholder="Name">
+  <input name="city" placeholder="City">
+  <input type="file" name="image">
+  <input type="file" name="document">
+  <button type="submit">Save</button>
+</form>

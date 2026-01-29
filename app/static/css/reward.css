@@ -1,0 +1,584 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+.sb-header {
+    background: #1e3932;
+    padding: 16px 40px;
+}
+
+.sb-logo-text {
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* HERO SECTION */
+.sb-hero {
+    background: #f7f2e8;
+    padding: 80px 20px;
+}
+
+.sb-hero-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+/* LEFT CONTENT */
+.sb-content {
+    width: 50%;
+}
+
+.sb-content h1 {
+    font-size: 52px;
+    color: #2f4f2f;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.sb-subtitle {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.sb-btn {
+    background: #00754a;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.sb-btn:hover {
+    background: #005c3b;
+}
+
+.sb-small-text {
+    font-size: 15px;
+}
+
+.sb-small-text a {
+    color: #00754a;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* RIGHT IMAGE */
+.sb-image {
+    width: 50%;
+}
+
+.sb-image img {
+    width: 100%;
+    border-radius: 6px;
+}
+
+/* ✅ RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .sb-hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sb-content,
+    .sb-image {
+        width: 100%;
+    }
+
+    .sb-content h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sb-content h1 {
+        font-size: 32px;
+    }
+
+    .sb-subtitle {
+        font-size: 16px;
+    }
+
+    .sb-btn {
+        width: 100%;
+    }
+}
+
+
+/* ====================section2======================= */
+
+/* ============================= */
+/* GETTING STARTED SECTION */
+/* ============================= */
+
+.sb-steps {
+    background: white;
+    padding: 90px 20px;
+}
+
+.sb-steps-container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+.sb-steps h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.sb-steps-subtitle {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 60px;
+}
+
+/* GRID */
+.sb-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+}
+
+/* EACH STEP */
+.sb-step {
+    text-align: center;
+}
+
+.sb-step-circle {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #00754a;
+    color: #00754a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.sb-step h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.sb-step p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.sb-step a {
+    color: #00754a;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 900px) {
+    .sb-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .sb-steps h2 {
+        font-size: 30px;
+    }
+}
+/* ==========================section3======================================= */
+
+
+/* ============================= */
+/* FAVORITES FOR FREE */
+/* ============================= */
+
+.sb-favorites {
+    background: #e1f2ed;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.sb-favorites h2 {
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+.sb-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.sb-tabs span {
+    cursor: pointer;
+    padding-bottom: 6px;
+}
+
+.sb-tabs .active {
+    border-bottom: 3px solid #00754a;
+    color: #00754a;
+}
+
+.sb-tab-content {
+    display: flex;
+    justify-content: center;
+}
+
+.sb-tab-box {
+    max-width: 900px;
+    background: #d9efe7;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.sb-tab-box img {
+    width: 160px;
+}
+
+.sb-tab-box h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* ============================= */
+/* ENDLESS EXTRAS */
+/* ============================= */
+
+.sb-extras {
+    background: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.sb-extras h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.sb-extras-subtitle {
+    max-width: 700px;
+    margin: auto;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 60px;
+}
+
+.sb-extras-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.sb-extra-box img {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+.sb-extra-box h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.sb-extra-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.sb-extra-box a {
+    color: #00754a;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 900px) {
+    .sb-tab-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sb-extras-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================section4==================================  */
+
+
+/* ============================= */
+/* CASH OR CARD EARN STARS */
+/* ============================= */
+
+.sb-earn-stars {
+    background: #f7f2ea;
+    padding: 90px 20px;
+}
+
+.sb-earn-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.sb-earn-stars h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.sb-earn-subtitle {
+    text-align: center;
+    max-width: 750px;
+    margin: auto;
+    font-size: 16px;
+    margin-bottom: 60px;
+}
+
+/* ROW */
+.sb-earn-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 40px;
+}
+
+/* LEFT RATE */
+.sb-earn-rate h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.sb-earn-rate span {
+    font-size: 15px;
+    color: #444;
+}
+
+/* BOX CONTENT */
+.sb-earn-box h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.sb-earn-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* DIVIDER */
+.sb-earn-stars hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 50px 0;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 900px) {
+    .sb-earn-row {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .sb-earn-rate {
+        text-align: center;
+    }
+}
+
+
+
+/* =================================section5==================================  */
+
+/* ============================= */
+/* KEEP THE REWARDS COMING */
+/* ============================= */
+
+.sb-partners {
+    background: #e1f2ed;
+    padding: 100px 20px;
+}
+
+.sb-partners-container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+.sb-partners h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.sb-partners-subtitle {
+    max-width: 800px;
+    margin: auto;
+    font-size: 16px;
+    margin-bottom: 70px;
+}
+
+/* GRID */
+.sb-partners-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    align-items: start;
+}
+
+.sb-partner-box img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.sb-partner-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #222;
+}
+
+.sb-partner-box a {
+    color: #00754a;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* BUTTON */
+.sb-partner-btn {
+    margin-top: 70px;
+    background: #00754a;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.sb-partner-btn:hover {
+    background: #005e3c;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 900px) {
+    .sb-partners-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .sb-partners h2 {
+        font-size: 30px;
+    }
+}
+
+/* =================================section6==================================  */
+
+/* ============================= */
+/* QUESTIONS + LEGAL SECTION */
+/* ============================= */
+
+.sb-questions {
+    background: #ffffff;
+    padding: 70px 20px 40px;
+    text-align: center;
+}
+
+.sb-questions-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.sb-questions h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.sb-questions p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.sb-questions a {
+    color: #00754a;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* LEGAL TEXT */
+.sb-legal {
+    background: #f7f7f7;
+    padding: 40px 20px 80px;
+}
+
+.sb-legal-container {
+    max-width: 1200px;
+    margin: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #333;
+}
+
+.sb-legal-top p {
+    margin-bottom: 12px;
+}
+
+.sb-legal-top a {
+    color: #00754a;
+    text-decoration: underline;
+}
+
+/* GRID FOR TERMS */
+.sb-legal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+.sb-legal-col h4 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.sb-legal-col p {
+    margin-bottom: 10px;
+}
+
+.sb-legal-col a {
+    color: #00754a;
+    text-decoration: underline;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 900px) {
+    .sb-legal-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+

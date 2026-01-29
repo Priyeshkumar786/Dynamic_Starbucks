@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Starbucks Login</title>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#0f3d2e;
+  --bg2:#1b5e20;
+  --card:rgba(0,0,0,0.6);
+  --btn:#00704A;
+}
+body.light{
+  --bg1:#e8f5e9;
+  --bg2:#a5d6a7;
+  --card:rgba(255,255,255,0.8);
+  --btn:#2e7d32;
+  color:#000;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),#3e2723);
+  background-size:300% 300%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+.login-card{
+  width:360px;
+  padding:40px;
+  border-radius:22px;
+  background:var(--card);
+  backdrop-filter:blur(14px);
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+  text-align:center;
+  z-index:2;
+}
+
+.logo{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border-radius:30px;
+  border:none;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border-radius:30px;
+  border:none;
+  background:var(--btn);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  overflow:hidden;
+}
+
+button:hover{transform:scale(1.05)}
+
+.register{
+  background:transparent;
+  border:1px solid white;
+  margin-top:12px;
+}
+
+.theme-toggle{
+  position:absolute;
+  top:20px;
+  right:20px;
+  cursor:pointer;
+  font-size:20px;
+}
+
+.steam{
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:rgba(255,255,255,.15);
+  border-radius:50%;
+  filter:blur(25px);
+}
+
+.bean{
+  position:absolute;
+  font-size:22px;
+  opacity:.6;
+}
+
+.messages{color:#ffb3b3;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<div class="theme-toggle">🌙</div>
+
+<div class="steam"></div>
+<div class="steam"></div>
+
+<div class="bean">☕</div>
+<div class="bean">🍵</div>
+<div class="bean">🌿</div>
+
+<div class="login-card">
+  <div class="logo">☕</div>
+  <h2>Starbucks Login</h2>
+
+  <form method="POST" id="loginForm">
+    {% csrf_token %}
+<input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <button class="register" onclick="location.href='{% url 'register' %}'">
+    If not Registered, Register here!!
+  </button>
+
+  {% for message in messages %}
+    <div class="messages">{{ message }}</div>
+  {% endfor %}
+</div>
+
+<!-- Coffee Sound -->
+<audio id="coffeeSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-coffee-pour-1714.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* 🌊 BACKGROUND FLOW */
+gsap.to("body",{
+  backgroundPosition:"200% 200%",
+  duration:20,
+  repeat:-1,
+  ease:"none"
+});
+
+/* ☕ LOGO POP */
+gsap.from(".logo",{
+  scale:0,
+  rotation:180,
+  duration:1,
+  ease:"back.out(1.7)"
+});
+
+/* 💳 CARD ENTRY */
+gsap.from(".login-card",{
+  y:100,
+  opacity:0,
+  scale:.8,
+  duration:1.2,
+  ease:"power4.out"
+});
+
+/* ✨ INPUT STAGGER */
+gsap.from("input,button",{
+  y:30,
+  opacity:0,
+  stagger:.15,
+  delay:.5
+});
+
+/* ☁️ STEAM */
+gsap.utils.toArray(".steam").forEach((s,i)=>{
+  gsap.fromTo(s,
+    {y:40,opacity:0},
+    {y:-200,opacity:.8,duration:6+i,repeat:-1,delay:i*2}
+  )
+});
+
+/* 🍃 FLOATING BEANS */
+gsap.utils.toArray(".bean").forEach((b,i)=>{
+  gsap.fromTo(b,{
+    x:Math.random()*innerWidth,
+    y:innerHeight+50
+  },{
+    y:-100,
+    rotation:360,
+    duration:14+i*3,
+    repeat:-1,
+    ease:"linear"
+  })
+});
+
+/* 🔊 SOUND ON LOGIN */
+document.getElementById("loginForm").addEventListener("submit",()=>{
+  document.getElementById("coffeeSound").play();
+});
+
+/* 🌗 THEME TOGGLE */
+document.querySelector(".theme-toggle").onclick=()=>{
+  document.body.classList.toggle("light");
+};
+</script>
+
+</body>
+</html>

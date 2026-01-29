@@ -1,0 +1,165 @@
+/* * Header Bar */ */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+    }
+
+    header img {
+      width: 50px;
+    }
+    header nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    
+/* Footer */
+.footer {
+  background: #fff;
+  color: #333;
+  padding: 50px 10%;
+  border-top: 1px solid #ddd;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.footer-columns .column {
+  flex: 1 1 220px;
+  margin: 20px 0;
+}
+
+.footer-columns h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.footer-columns ul {
+  list-style: none;
+}
+
+.footer-columns li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.footer-columns li:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ddd;
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero-text {
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .order-btn {
+    align-self: center;
+  }
+
+  .footer-columns {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+/* Header Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+    }   
+    body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.find-store {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+}
+
+.find-store .material-icons {
+  font-size: 20px;
+  margin-right: 5px;
+}
+/* 
+.sign-in {
+  padding: 8px 20px;
+  border: 1px solid #000;
+  background: transparent;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sign-in:hover {
+  background-color: #f5f5f5;
+}
+
+.join-now {
+  padding: 8px 20px;
+  border: none;
+  background: #000;
+  color: #fff;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.join-now:hover {
+  background-color: #333;
+}
+
+/* Responsive */
+/* @media (max-width: 600px) {
+  .header-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+} */
+
+
+/* ---------------------------------------signin-------------- * */
+

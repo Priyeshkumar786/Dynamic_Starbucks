@@ -1,0 +1,369 @@
+/* Tabs container */
+.sb-tabs {
+    display: flex;
+    gap: 40px;
+    padding: 20px 60px;
+    background: white;
+}
+
+/* Each tab */
+.sb-tab {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e3932;
+    text-decoration: none;
+    padding-bottom: 6px;
+    position: relative;
+}
+
+/* Underline effect */
+.sb-tab.active::after,
+.sb-tab:hover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background-color: #1e3932;
+    border-radius: 2px;
+}
+
+/* Hover color */
+.sb-tab:hover {
+    color: #1e3932;
+}
+
+/* Spacing for page look */
+body {
+    margin: 0;
+}
+
+/* ==================section1======================== */
+
+
+/* Reset-ish */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:#222; background:#fff; }
+
+/* Layout */
+.container {
+  display: flex;
+  max-width: 1200px;
+  margin: 30px auto;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  flex: 0 0 220px;
+  padding-top: 6px;
+}
+
+.sidebar-section { margin-bottom: 32px; }
+
+.sidebar-section h3 {
+  font-size: 18px;
+  margin: 0 0 18px 0;
+  color: #1b1b1b;
+  font-weight: 700;
+}
+
+.cat-list { list-style: none; padding: 0; margin: 0; }
+
+.cat-item {
+  padding: 10px 0;
+  color: #6b6b6b;
+  cursor: pointer;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* active category */
+.cat-item.active {
+  color: #1b1b1b;
+  font-weight: 600;
+  border-left: 3px solid transparent; /* keeps alignment */
+  padding-left: 7px;
+}
+
+/* Main content */
+.main { flex: 1; min-width: 0; }
+
+.page-title {
+  font-size: 34px;
+  margin: 0 0 20px 0;
+  font-weight: 800;
+  color: #222;
+}
+
+/* section title and divider */
+.section-title {
+  font-size: 26px;
+  margin: 10px 0 18px 0;
+  font-weight: 700;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background: #e6e6e6;
+  margin-bottom: 28px;
+}
+
+/* Grid for cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 60px; /* row-gap col-gap */
+  align-items: center;
+}
+
+/* Card */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* image circle wrap */
+.img-wrap {
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  background: #0f3b34; /* dark green ring background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px; /* inner white cropping */
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* image itself fills circle */
+.thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+  display: block;
+}
+
+/* title next to circle */
+.card-title {
+  font-size: 18px;
+  margin: 0;
+  color: #111;
+  font-weight: 600;
+}
+
+/* Responsive: single column on small screens */
+@media (max-width: 900px) {
+  .container { flex-direction: column; max-width: 940px; }
+  .sidebar { width: 100%; display:flex; gap:20px; overflow-x:auto; padding-bottom:10px; }
+  .sidebar-section { display:none; } /* hide full sidebar for compact mobile view, you can adjust */
+  .main { width: 100%; }
+  .grid { grid-template-columns: 1fr; gap: 22px; }
+  .img-wrap { width: 90px; height: 90px; }
+  .page-title { text-align: left; }
+}
+
+
+/* ================section2================================================= */
+
+.food-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.food-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px 60px;
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.food-item img {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #1e3932;
+    padding: 10px;
+}
+
+.food-item p {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* =================================section3============================================= */
+
+.home-coffee-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.section-rule {
+  border: 0;
+  height: 1px;
+  background: #e6e6e6;
+  margin-bottom: 28px;
+}
+
+/* Grid: two columns on desktop, single column on mobile */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 80px;
+  align-items: start;
+}
+
+/* Column wrappers keep vertical stacking inside each column */
+.col-left,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Each item layout */
+.coffee-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* circle image style */
+.coffee-item img {
+  width: 110px;        /* circle visible size */
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #153a34; /* deep green background similar to Starbucks */
+  padding: 14px;              /* inner padding to create that 'badge' look */
+  box-sizing: content-box;
+  box-shadow: none;
+}
+
+/* label text */
+.coffee-item p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1d1d1b;
+}
+
+/* Responsive: stack into single column on small screens */
+@media (max-width: 720px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .col-right {
+    /* keep items stacked visually similar to left */
+    gap: 20px;
+  }
+  .coffee-item img {
+    width: 95px;
+    height: 95px;
+    padding: 12px;
+  }
+}
+
+
+/* ===============================section4====================================== */
+
+
+.home-coffee {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.home-coffee h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.home-coffee hr {
+    border: none;
+    height: 1px;
+    background: #dcdcdc;
+    margin-bottom: 30px;
+}
+
+/* Grid layout — 2 columns */
+.coffee-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px 120px;
+}
+
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+}
+
+/* Individual item */
+.coffee-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.coffee-item img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #183b35;
+    padding: 12px;
+    object-fit: cover;
+}
+
+.coffee-item p {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+/* Mobile responsive */
+@media (max-width: 750px) {
+    .coffee-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .coffee-item img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+

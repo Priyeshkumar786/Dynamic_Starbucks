@@ -1,0 +1,273 @@
+{% comment %} {% extends "base.html" %}
+
+
+<h1>Welcome to Starbucks Dashboard ☕</h1>
+<a href="{% url 'logout' %}">Logout</a>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #f7fff8;
+      color: #1b4332;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #1b4332;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h2 {
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #c8facc;
+    }
+
+    /* Main content */
+    .container {
+      max-width: 700px;
+      margin: 100px auto;
+      text-align: center;
+      background: #ffffff;
+      padding: 50px 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .container h1 {
+      font-size: 2.5rem;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .container p {
+      font-size: 1.1rem;
+      color: #4f4f4f;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #2e7d32;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1b5e20;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+      margin-top: 80px;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h2>☕ Starbucks Portal</h2>
+    
+  </header>
+
+  <!-- Success Message -->
+  <div class="container">
+    <h1>🎉 Welcome to Dashboard!</h1>
+    <p>Welcome to the Starbucks community! Your registration details have been saved successfully.</p>
+    
+  </div>
+
+  <footer>
+    &copy; 2025 Starbucks India — Crafted with ❤️ for coffee lovers.
+  </footer>
+
+</body>
+</html> {% endcomment %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Starbucks</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f6faf7;
+        }
+
+        header {
+            background: #1e3932;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin: 0;
+            color: #1e3932;
+        }
+
+        .card p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .table-box {
+            margin-top: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f3;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>☕ Starbucks Dashboard</h2>
+    <div>
+        Welcome, <strong>{{ user.username }}</strong> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- STAT CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h2>{{ total_users }}</h2>
+            <p>Total Registered Users</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ total_persons }}</h2>
+            <p>Total Persons</p>
+        </div>
+
+        <div class="card">
+            <h2>₹ 25,000</h2>
+            <p>Monthly Revenue</p>
+        </div>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="table-box">
+        <h3>Recent Persons</h3>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+            </tr>
+
+            {% for p in recent_persons %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.city }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No data available</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Starbucks India — Crafted with ❤️ for coffee lovers.
+</footer>
+
+</body>
+</html>

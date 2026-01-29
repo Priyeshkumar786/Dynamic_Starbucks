@@ -1,0 +1,106 @@
+{% extends "base2.html" %}
+{% load static %}
+
+{% block content %}
+
+<main class="main">
+
+  <!-- ================= DRINKS SECTION ================= -->
+  <section class="section">
+    <h2 class="section-title">Menu</h2>
+    <hr class="divider">
+
+    <div class="grid">
+
+      {% for product in products %}
+      <article class="card">
+
+        <div class="img-wrap">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="thumb">
+          {% else %}
+            <img src="{% static 'image/menu1.png' %}" class="thumb">
+          {% endif %}
+        </div>
+
+        <h4 class="card-title">{{ product.name }}</h4>
+        <p class="price">₹{{ product.price }}</p>
+
+        <a href="{% url 'add_to_cart' product.id %}" class="add-btn">
+          Add to Cart
+        </a>
+
+      </article>
+      {% empty %}
+      <p>No products available</p>
+      {% endfor %}
+
+    </div>
+  </section>
+
+
+  <!-- ================= FOOD SECTION ================= -->
+  <section class="food-section">
+    <h2 class="food-title">Food</h2>
+
+    <div class="food-grid">
+      <div class="food-item">
+        <img src="{% static 'image/menu6.png' %}">
+        <p>Breakfast</p>
+      </div>
+
+      <div class="food-item">
+        <img src="{% static 'image/menu7.png' %}">
+        <p>Bakery</p>
+      </div>
+
+      <div class="food-item">
+        <img src="{% static 'image/menu8.png' %}">
+        <p>Treats</p>
+      </div>
+
+      <div class="food-item">
+        <img src="{% static 'image/menu9.png' %}">
+        <p>Lunch</p>
+      </div>
+
+      <div class="food-item">
+        <img src="{% static 'image/menu10.png' %}">
+        <p>Lite Bites</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= HOME COFFEE SECTION ================= -->
+  <section class="home-coffee-section">
+    <h2 class="section-title">At Home Coffee</h2>
+    <hr class="section-rule">
+
+    <div class="home-grid">
+
+      <div class="col col-left">
+        <div class="coffee-item">
+          <img src="{% static 'image/menu11.png' %}">
+          <p>Whole Bean</p>
+        </div>
+
+        <div class="coffee-item">
+          <img src="{% static 'image/menu12.png' %}">
+          <p>Shopping Bag</p>
+        </div>
+      </div>
+
+      <div class="col col-right">
+        <div class="coffee-item">
+          <img src="{% static 'image/menu13.png' %}">
+          <p>Starbucks VIA® Instant</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+{% endblock %}

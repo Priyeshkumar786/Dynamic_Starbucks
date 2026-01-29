@@ -1,0 +1,102 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/reward.css' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/menu.css' %}">
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/rewards.css' %}">
+
+
+    {% block title %}
+    {% endblock title %}
+    {% block css %}
+    {% endblock css %}
+
+</head>
+<body>
+    <header>
+    <img src="https://upload.wikimedia.org/wikipedia/sco/d/d3/Starbucks_Corporation_Logo_2011.svg" alt="Starbucks Logo">
+    <nav>
+      <a href="{% url 'menu' %}">Menu</a>
+      <a href="{% url 'rewards' %}">Rewards</a>
+      <a href="{% url 'giftcard' %}">Gift Cards</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <button> <a href="{% url 'signin' %}">Sign In</a> </button>   
+      {% comment %} <a href="{% url 'home' %}">Home</a> {% endcomment %}
+
+    </nav>
+    
+  <div class="header-buttons">
+    <a href="#" class="find-store">
+      {% comment %} <span class="material-icons">place</span> {% endcomment %}
+      <span>Find a store</span>
+    </a>
+
+
+    {% comment %} <button class="sign-in">Sign in</button> {% endcomment %}
+        {% comment %} <a href="{% url 'register' %}">Signin</a> class="find-store" {% endcomment %}
+
+    <button class="join-now">Join now</button>
+  </div>
+  </header>
+
+  {% block content %}
+  {% endblock content %}
+  
+  <footer class="footer">
+    <div class="footer-columns">
+      <div class="column">
+        <h3>About Us</h3>
+        <ul>
+          <li>Our Company</li>
+          <li>Our Coffee</li>
+          <li>About Starbucks</li>
+          <li>Investor Relations</li>
+          <li>Customer Service</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Careers</h3>
+        <ul>
+          <li>Culture and Values</li>
+          <li>Inclusion, Diversity, and Equity</li>
+          <li>College Achievement Plan</li>
+          <li>International Careers</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Social Impact</h3>
+        <ul>
+          <li>People</li>
+          <li>Planet</li>
+          <li>Environmental and Social Impact</li>
+        </ul>
+      </div>
+
+      <div class="column">
+        <h3>Order and Pick Up</h3>
+        <ul>
+          <li>Order on the App</li>
+          <li>Order on the Web</li>
+          <li>Delivery</li>
+          <li>Order and Pick Up Options</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Starbucks Coffee Company. All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
