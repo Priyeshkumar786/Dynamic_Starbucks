@@ -1,28 +1,20 @@
-{% extends 'base1.html' %}
 {% extends 'base.html' %}
-{% block title %}Admin Dashboard{% endblock %}
-
 {% block content %}
-<h2>Admin Dashboard</h2>
 
-<ul class="list-group">
-    <li class="list-group-item">Total Users: {{ total_users }}</li>
-    <li class="list-group-item">Total Products: {{ total_products }}</li>
-    <li class="list-group-item">Total Sales: ₹{{ total_sales }}</li>
+<h2>☕ Admin Dashboard</h2>
+
+<ul>
+    <li>Total Users: {{ total_users }}</li>
+    <li>Total Products: {{ total_products }}</li>
+    <li>Total Orders: {{ total_orders }}</li>
+    <li>Total Sales: ₹{{ total_sales }}</li>
 </ul>
-{% comment %} {% endblock %} {% endcomment %}
 
-<script>
-new Chart(document.getElementById('chart'), {
-    type: 'bar',
-    data: {
-        labels: ['Users', 'Products', 'Sales'],
-        datasets: [{
-            label: 'Statistics',
-            data: [{{ total_users }}, {{ total_products }}, {{ total_sales }}],
-        }]
-    }
-});
-</script>
+<h3>Recent Orders</h3>
+<ul>
+{% for order in recent_orders %}
+    <li>Order #{{ order.id }} - ₹{{ order.total_amount }} - {{ order.status }}</li>
+{% endfor %}
+</ul>
 
 {% endblock %}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/giftcard.css' %}">
+{% endblock css %}
+
+
+{% block content %}
+
+  <!-- Gift Cards Section -->
+  <section class="gift-section">
+    <h1 class="title">Gift cards</h1>
+
+    <div class="top-bar">
+      <p class="featured">FEATURED</p>
+      <a href="#" class="see-all">See all</a>
+    </div>
+
+    <div class="card-row">
+      <div class="gift-card">
+        <img src="{% static 'image/11.png' %}" alt="Happy Holidays 1">
+      </div>
+      <div class="gift-card">
+        <img src="{% static 'image/12.png' %}" alt="Snowman">
+      </div>
+      <div class="gift-card">
+        <img src="{% static 'image/13.png' %}" alt="Happy Holidays 2">
+      </div>
+      <div class="gift-card">
+        <img src="{% static 'image/14.png' %}" alt="Hot Chocolate">
+      </div>
+    </div>
+
+   <div class="egift-banner">
+    <div class="egift-content">
+        <img src="{% static 'image/egiflogo.png' %}" alt="Starbucks" class="egift-icon">
+
+        <p class="egift-text">
+            Effortlessly send up to 10 eGifts per purchase.
+            <span>Select a design to start!</span>
+        </p>
+    </div>
+</div>
+
+
+<section class="gift-bar">
+    <div class="gift-container">
+
+        <div class="gift-left">
+            <h3>
+                Received a gift card?
+                <span class="earn-text">Earns 2★ per $1</span>
+            </h3>
+
+            <div class="gift-buttons">
+                <button class="btn-outline">Add or Reload</button>
+                <button class="btn-dark">Check balance</button>
+            </div>
+        </div>
+
+        <div class="gift-right">
+            <a href="#">Card Terms & Conditions ↗</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+{% comment %} =========================section4================================= {% endcomment %}
+
+
+<section class="roller-section">
+    <div class="roller-container">
+
+        <h4 class="brand-title">ROLLER RABBIT</h4>
+
+        <div class="card-box">
+            <img src="{% static 'image/rollerrabit.png' %}" alt="Roller Rabbit Gift Card">
+        </div>
+
+    </div>
+</section>
+
+{% comment %} ===============================section4============================== {% endcomment %}
+
+
+
+<section class="holiday-section">
+
+    <!-- Header -->
+    <div class="holiday-header">
+        <h3>HOLIDAY</h3>
+        <a href="#" class="see-all">See all</a>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="holiday-cards">
+
+        <div class="holiday-card">
+            <img src="{% static "image/11.png" %}" alt="Holiday Card">
+        </div>
+
+        <div class="holiday-card">
+            <img src="{% static "image/12.png" %}" alt="Holiday Card">
+        </div>
+
+        <div class="holiday-card">
+            <img src="{% static "image/13.png" %}" alt="Holiday Card">
+        </div>
+
+        <div class="holiday-card">
+            <img src="{% static "image/14.png" %}" alt="Holiday Card">
+        </div>
+
+    </div>
+
+</section>
+{% comment %} ==============================section5================================ {% endcomment %}
+
+
+<section class="birthday-section">
+
+    <!-- Header -->
+    <div class="birthday-header">
+        <h3>BIRTHDAY</h3>
+        <a href="#" class="see-all">See all</a>
+    </div>
+
+    <!-- Cards Row -->
+    <div class="birthday-cards">
+
+        <div class="birthday-card">
+            <img src="{% static "image/birthday1.png" %}" alt="Birthday Card">
+        </div>
+
+        <div class="birthday-card">
+            <img src="{% static "image/birthday2.png" %}" alt="Birthday Card">
+        </div>
+
+        <div class="birthday-card">
+            <img src="{% static "image/birthday3.png" %}" alt="Birthday Card">
+        </div>
+
+    </div>
+
+</section>
+
+
+{% comment %} ========================================section6========================== {% endcomment %}
+
+
+ 
+    <h2 class="section-title">THANK YOU</h2>
+
+    <div class="birthday-cards">
+
+        <div class="birthday-card">
+            <img src="{% static "image/tq1.png" %}" alt="Birthday Card">
+        </div>
+
+        <div class="birthday-card">
+            <img src="{% static "image/tq2.png" %}" alt="Birthday Card">
+        </div>
+
+        <div class="birthday-card">
+            <img src="{% static "image/tq3.png" %}" alt="Birthday Card">
+        </div>
+
+    </div>
+
+    <h2 class="section-title">CELEBRATION</h2>
+
+    <div class="birthday-cards">
+
+        <div class="birthday-card">
+            <img src="{% static "image/tq4.png" %}" alt="Birthday Card">
+        </div>
+
+        <div class="birthday-card">
+            <img src="{% static "image/tq5.png" %}" alt="Birthday Card">
+        </div>
+
+        <div class="birthday-card">
+            <img src="{% static "image/tq6.png" %}" alt="Birthday Card">
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+  {% endblock content %}
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <a href="#">Our Company</a>
+        <a href="#">Our Coffee</a>
+        <a href="#">Stories & News</a>
+        <a href="#">Investor Relations</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Careers</h4>
+        <a href="#">Culture and Values</a>
+        <a href="#">Belonging at Starbucks</a>
+        <a href="#">College Achievement Plan</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social Impact</h4>
+        <a href="#">Communities</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Environmental Reporting</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Business Partners</h4>
+        <a href="#">Suppliers</a>
+        <a href="#">Corporate Gift Cards</a>
+        <a href="#">Office Coffee</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Order and Pick Up</h4>
+        <a href="#">Order on the App</a>
+        <a href="#">Delivery</a>
+        <a href="#">Order and Pick Up Options</a>
+      </div>
+    </div>
+
+    <div class="social-links">
+      <a href="#">FB</a>
+      <a href="#">IG</a>
+      <a href="#">X</a>
+      <a href="#">YT</a>
+    </div>
+
+    <p class="copy">© 2025 Starbucks Coffee Company | All rights reserved</p>
+
+
+  <footer>
+    <p>© 2025 Starbucks Coffee Company</p>
+  </footer>
+</body>
+</html>

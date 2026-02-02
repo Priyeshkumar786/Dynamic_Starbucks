@@ -1,0 +1,29 @@
+<div class="container my-5">
+  <h3>👤 User Profile</h3>
+  <hr>
+
+  <p><strong>Username:</strong> {{ request.user.username }}</p>
+  <p><strong>Email:</strong> {{ request.user.email }}</p>
+
+  {% if profile.photo %}
+    <img src="{{ profile.photo.url }}" width="150" class="rounded">
+  {% endif %}
+
+  {% if profile.video %}
+    <video width="320" controls>
+      <source src="{{ profile.video.url }}">
+    </video>
+  {% endif %}
+
+  {% if profile.resume %}
+    <p>
+      <a href="{{ profile.resume.url }}" target="_blank" class="btn btn-outline-primary">
+        View Resume
+      </a>
+    </p>
+  {% endif %}
+
+  <p>{{ profile.bio }}</p>
+
+  <a href="{% url 'profile_edit' %}" class="btn btn-success">Edit Profile</a>
+</div>

@@ -1,7 +1,7 @@
 from django import forms
-from .models import Person
+from .models import UserProfile
 
-class PersonForm(forms.ModelForm):
+class UserProfileForm(forms.ModelForm):
     class Meta:
-        model = Person
-        fields = "__all__"
+        model = UserProfile
+        fields = ['photo', 'video', 'resume', 'bio']

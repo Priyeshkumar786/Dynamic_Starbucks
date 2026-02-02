@@ -367,3 +367,21 @@ body { margin: 0; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans
 }
 
 
+/* --------------------------------- */
+
+.delete-btn {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 12px;
+  background: #b02a2a;
+  color: white;
+  text-decoration: none;
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+.delete-btn:hover {
+  background: #8a1f1f;
+}
+
+

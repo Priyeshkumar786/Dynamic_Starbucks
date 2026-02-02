@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>👥 All Users</h2>
+
+<table border="1" cellpadding="8">
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Photo</th>
+    <th>Video</th>
+    <th>Resume</th>
+</tr>
+
+{% for p in users %}
+<tr>
+    <td>{{ p.name }}</td>
+    <td>{{ p.user.email }}</td>
+    <td>
+        {% if p.photo %}
+            <img src="{{ p.photo.url }}" width="60">
+        {% endif %}
+    </td>
+    <td>
+        {% if p.video %}
+            <a href="{{ p.video.url }}" target="_blank">View</a>
+        {% endif %}
+    </td>
+    <td>
+        {% if p.resume %}
+            <a href="{{ p.resume.url }}" target="_blank">Download</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

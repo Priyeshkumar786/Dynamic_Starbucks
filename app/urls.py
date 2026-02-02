@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from app import views
 
 urlpatterns = [
 
@@ -12,7 +12,6 @@ urlpatterns = [
 
     # ---------- AUTH ----------
     path('register/', views.register, name='register'),
-    
     path('signin/', views.signin, name='signin'),
     path('logout/', views.logout_view, name='logout'),
 
@@ -25,9 +24,12 @@ urlpatterns = [
     path('reset-password/', views.reset_password, name='reset_password'),
 
     # ---------- PROFILE ----------
-    path('profileregister/', views.profileregister, name='profileregister'),
-    path('update-profile/', views.update_profile, name='update_profile'),
-    path('update-password/', views.update_password, name='update_password'),
+    path('profile/', views.profile, name='profile'),
+    # path('profileregister/', views.profileregister, name='profileregister'),
+    # path('update-profile/', views.update_profile, name='update_profile'),
+    # path('update-password/', views.update_password, name='update_password'),
+    # path('profile/edit/', views.profile_edit, name='profile_edit'),
+    # path('profile/delete/', views.profile_delete, name='profile_delete'),
 
     # ---------- PRODUCTS ----------
     path('products/', views.products, name='products'),
@@ -36,34 +38,19 @@ urlpatterns = [
     path('delete-product/<int:id>/', views.delete_product, name='delete_product'),
 
     # ---------- CART ----------
-    # path('add-to-cart/<int:id>/', views.add_to_cart, name='add_to_cart'),
-    path('cart/', views.cart, name='cart'),
-    # path('delete-cart-item/<int:id>/', views.delete_cart_item, name='delete_cart_item'),
-    # path('checkout/', views.checkout, name='checkout'),
+    path('cart/', views.cart_view, name='cart'),
 
     # ---------- ORDERS ----------
     path('orders/', views.orders, name='orders'),
-    # path('delete-order/<int:id>/', views.delete_order, name='delete_order'),
 
     # ---------- ADMIN ----------
     path('manage-orders/', views.manage_orders, name='manage_orders'),
     path('view-users/', views.view_users, name='view_users'),
-    # path('manage-products/', views.manage_products, name='manage_products'),
-    # path('site-settings/', views.site_settings, name='site_settings'),
-    # path('sales-reports/', views.sales_reports, name='sales_reports'),                                                                                                                                                  
-    # path('register-admin/', views.register_admin, name='register_admin'),
-    # path('admin-signin/', views.admin_signin, name='admin_signin'),
-    path('register', views.register, name='register'),
-    path('profile/', views.profile, name='profile'),    
-    # path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
-    path('products/', views.products, name='products'),
-    path('cart/', views.cart_view, name='cart'),
-    # path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
-    # path('update-cart/<int:cart_id>/', views.update_cart, name='update_cart'),
-    # path('remove-cart/<int:cart_id>/', views.remove_cart, name='remove_cart'),
-    
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('admin-users/', views.admin_users, name='admin_users'),
+    path('profile/delete/<str:file_type>/', views.delete_profile_file, name='delete_profile_file'),
+
+
 
 ]
-
-# --------------------add to cart---------------------------
-

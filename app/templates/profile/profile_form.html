@@ -1,0 +1,15 @@
+<div class="container my-5">
+  <h3>✏️ Edit Profile</h3>
+  <hr>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button class="btn btn-success">Save</button>
+    <a href="{% url 'profile_view' %}" class="btn btn-secondary">Cancel</a>
+    <a href="{% url 'profile_delete' %}" class="btn btn-danger float-end">
+      Delete Profile
+    </a>
+  </form>
+</div>
